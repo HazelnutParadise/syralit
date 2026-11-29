@@ -6,6 +6,8 @@ All notable changes to Syralit are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.12.2] - 2026-11-29
+
 ### Changed
 - Insyra bumped to v0.3.6 (core module and `uitest`; the other sub-modules
   re-tidied). `integrations/insyra` now calls `DataTable.ColNames` in place of

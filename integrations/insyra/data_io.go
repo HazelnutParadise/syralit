@@ -26,8 +26,9 @@ func UploadTable(label string, opts ...sy.Option) *insyra.DataTable {
 }
 
 // UploadTableWith is UploadTable with explicit CSV read options. Set
-// csvOpts.Encoding to skip auto-detection, for example "big5", "gbk",
-// "gb18030", "shift_jis" or "utf-8"; the default "" (or "auto") detects it.
+// csvOpts.Encoding to skip auto-detection, for example "big5" (or "cp950"),
+// "gbk" (or "cp936"), "gb18030", "shift_jis" or "utf-8"; the default "" (or
+// "auto") detects it. A name Insyra cannot decode is shown as an error.
 // Let end users correct a wrong guess with a selector:
 //
 //	enc := sy.SelectBox("Encoding", []string{"auto", "utf-8", "big5", "gbk"})
@@ -58,8 +59,9 @@ func ParseTable(name string, data []byte) (*insyra.DataTable, error) {
 
 // ParseTableWith is ParseTable with explicit CSV read options, for example
 // RawStrings to keep IDs such as "0050" as text or Encoding (e.g. "big5") to
-// skip encoding detection. An unrecognised Encoding name leaves the bytes
-// undecoded, so use common names such as utf-8, big5, gbk, gb18030, shift_jis.
+// skip encoding detection. An Encoding name Insyra cannot decode, such as the
+// typo "big6", is an error that lists the supported names; common ones are
+// utf-8, big5 (cp950), gbk (cp936), gb18030 and shift_jis.
 // The options only affect .csv files.
 func ParseTableWith(name string, data []byte, csvOpts insyra.CSVReadOptions) (*insyra.DataTable, error) {
 	switch strings.ToLower(filepath.Ext(name)) {

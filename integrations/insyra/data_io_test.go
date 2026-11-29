@@ -15,7 +15,7 @@ func TestParseCSV(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if h := dt.Headers(); len(h) != 2 || h[0] != "Name" || h[1] != "Sales" {
+	if h := dt.ColNames(); len(h) != 2 || h[0] != "Name" || h[1] != "Sales" {
 		t.Fatalf("unexpected headers: %v", h)
 	}
 	if rows := dt.To2DSlice(); len(rows) != 3 {
@@ -38,7 +38,7 @@ func TestParseExcel(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if h := dt.Headers(); len(h) != 2 || h[0] != "Name" || h[1] != "Sales" {
+	if h := dt.ColNames(); len(h) != 2 || h[0] != "Name" || h[1] != "Sales" {
 		t.Fatalf("unexpected headers: %v", h)
 	}
 	if rows := dt.To2DSlice(); len(rows) != 2 {
@@ -56,7 +56,7 @@ const csvZh = "股票,收盤\n台積電,1000\n鴻海,200\n聯發科,1500\n中華
 
 func checkZhTable(t *testing.T, dt *insyra.DataTable) {
 	t.Helper()
-	if h := dt.Headers(); len(h) != 2 || h[0] != "股票" || h[1] != "收盤" {
+	if h := dt.ColNames(); len(h) != 2 || h[0] != "股票" || h[1] != "收盤" {
 		t.Fatalf("unexpected headers: %v", h)
 	}
 	rows := dt.To2DSlice()
@@ -120,7 +120,22 @@ func TestParseTableWithExplicitEncoding(t *testing.T) {
 	}
 	checkZhTable(t, dt)
 	bad, err := ParseTableWith("broker.csv", data, insyra.CSVReadOptions{FirstRowToColNames: true, Encoding: "utf-8"})
-	if err == nil && bad.Headers()[0] == "股票" {
+	if err == nil && bad.ColNames()[0] == "股票" {
 		t.Fatal("forcing utf-8 on Big5 bytes must not decode correctly")
+	}
+}
+
+func TestParseTableWithEncodingNames(t *testing.T) {
+	data, err := traditionalchinese.Big5.NewEncoder().Bytes([]byte(csvZh))
+	if err != nil {
+		t.Fatal(err)
+	}
+	dt, err := ParseTableWith("broker.csv", data, insyra.CSVReadOptions{FirstRowToColNames: true, Encoding: "cp950"})
+	if err != nil {
+		t.Fatalf("cp950: %v", err)
+	}
+	checkZhTable(t, dt)
+	if _, err := ParseTableWith("broker.csv", data, insyra.CSVReadOptions{FirstRowToColNames: true, Encoding: "big6"}); err == nil {
+		t.Fatal("an encoding name nothing decodes must be an error, not garbled text")
 	}
 }

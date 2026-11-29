@@ -58,7 +58,7 @@ func resolveOutputVar(res DSLResult, name string) (any, string, bool) {
 func tableData(v any) (headers []string, rows [][]any, ok bool) {
 	switch t := v.(type) {
 	case *insyra.DataTable:
-		headers := displayHeaders(t.Headers())
+		headers := displayHeaders(t.ColNames())
 		rows := t.To2DSlice()
 		// Surface row names (e.g. describe's stat labels) as a leading column so
 		// the values are not shown unlabeled.
@@ -101,7 +101,7 @@ func chartSeries(v any, xCol string, yCols []string) (xLabels []string, series m
 		}
 		return nil, nil, fmt.Errorf("chart requires a DataTable or DataList output")
 	}
-	headers := dt.Headers()
+	headers := dt.ColNames()
 
 	xIdx := -1
 	if xCol != "" {
@@ -160,7 +160,7 @@ func pieData(v any, labelCol, valueCol string) (map[string]float64, error) {
 	if labelCol == "" || valueCol == "" {
 		return nil, fmt.Errorf("pie_chart requires both label and value columns")
 	}
-	headers := dt.Headers()
+	headers := dt.ColNames()
 	labels, _, lok := resolveColumn(dt, headers, labelCol)
 	if !lok {
 		return nil, fmt.Errorf("label column %q not found", labelCol)

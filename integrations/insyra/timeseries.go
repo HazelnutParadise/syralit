@@ -20,7 +20,7 @@ func DownloadCSV(label string, dt *insyra.DataTable, filename string, opts ...sy
 	}
 	var buf bytes.Buffer
 	w := csv.NewWriter(&buf)
-	_ = w.Write(dt.Headers())
+	_ = w.Write(dt.ColNames())
 	for _, row := range dt.To2DSlice() {
 		rec := make([]string, len(row))
 		for i, v := range row {
@@ -133,7 +133,7 @@ func ComputeColumn(dt *insyra.DataTable, name, formula string) (*insyra.DataTabl
 
 // columnLegend renders "A = Product · B = Revenue · ..." with exact casing.
 func columnLegend(dt *insyra.DataTable) string {
-	headers := dt.Headers()
+	headers := dt.ColNames()
 	parts := make([]string, len(headers))
 	for i, h := range headers {
 		parts[i] = excelLetter(i) + " = " + h
@@ -165,7 +165,7 @@ func joinParts(parts []string) string {
 // evalCCL runs AddColUsingCCL on a copy of dt with a hard timeout.
 func evalCCL(dt *insyra.DataTable, name, formula string, timeout time.Duration) (*insyra.DataTable, error) {
 	// Work on a copy so a failed/partial evaluation never mutates the source.
-	cp := tableFromRows(dt.Headers(), dt.To2DSlice())
+	cp := tableFromRows(dt.ColNames(), dt.To2DSlice())
 	done := make(chan error, 1)
 	go func() {
 		defer func() {

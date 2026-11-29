@@ -42,7 +42,7 @@ func TestRunCCL(t *testing.T) {
 	if !ok {
 		t.Fatal("expected runCCL to succeed on a valid formula")
 	}
-	if h := out.Headers(); len(h) != 3 || h[2] != "Sum" {
+	if h := out.ColNames(); len(h) != 3 || h[2] != "Sum" {
 		t.Fatalf("expected 3 columns ending in Sum, got %v", h)
 	}
 	got := out.GetColByName("Sum").Data()

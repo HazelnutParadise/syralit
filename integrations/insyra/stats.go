@@ -189,7 +189,7 @@ func renderTableWithRowNames(dt *insyra.DataTable, firstCol string, opts ...sy.O
 		sy.Warning("nil result")
 		return
 	}
-	headers := append([]string{firstCol}, dt.Headers()...)
+	headers := append([]string{firstCol}, dt.ColNames()...)
 	names := dt.RowNames()
 	data := dt.To2DSlice()
 	rows := make([][]any, len(data))

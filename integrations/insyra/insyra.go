@@ -20,7 +20,7 @@ func Table(dt *insyra.DataTable, opts ...sy.Option) {
 		sy.Warning("nil DataTable")
 		return
 	}
-	headers := dt.Headers()
+	headers := dt.ColNames()
 	rows := dt.To2DSlice()
 	sy.DataFrame(headers, rows, opts...)
 }
@@ -31,7 +31,7 @@ func Preview(dt *insyra.DataTable, n int, opts ...sy.Option) {
 		sy.Warning("nil DataTable")
 		return
 	}
-	headers := dt.Headers()
+	headers := dt.ColNames()
 	all := dt.To2DSlice()
 	if n > len(all) {
 		n = len(all)
@@ -46,7 +46,7 @@ func EditableTable(dt *insyra.DataTable, opts ...sy.Option) [][]any {
 		sy.Warning("nil DataTable")
 		return nil
 	}
-	headers := dt.Headers()
+	headers := dt.ColNames()
 	rows := dt.To2DSlice()
 	return sy.DataEditor(headers, rows, opts...)
 }
@@ -57,7 +57,7 @@ func ColumnSelect(label string, dt *insyra.DataTable, opts ...sy.Option) string 
 		sy.Warning("nil DataTable")
 		return ""
 	}
-	return sy.SelectBox(label, dt.Headers(), opts...)
+	return sy.SelectBox(label, dt.ColNames(), opts...)
 }
 
 // LineChart extracts two columns from a DataTable and renders a line chart:
@@ -201,7 +201,7 @@ func FilterEquals(dt *insyra.DataTable, col string, want any) *insyra.DataTable 
 	if dt == nil {
 		return nil
 	}
-	headers := dt.Headers()
+	headers := dt.ColNames()
 	colIdx := -1
 	for i, h := range headers {
 		if h == col {
@@ -244,7 +244,7 @@ func EditableDataTable(dt *insyra.DataTable, opts ...sy.Option) *insyra.DataTabl
 		sy.Warning("nil DataTable")
 		return nil
 	}
-	headers := dt.Headers()
+	headers := dt.ColNames()
 	return tableFromRows(headers, sy.DataEditor(headers, dt.To2DSlice(), opts...))
 }
 
@@ -293,7 +293,7 @@ func multiSeries(dt *insyra.DataTable, xCol string, yCols []string) map[string][
 		return nil
 	}
 	if len(yCols) == 0 {
-		for _, h := range dt.Headers() {
+		for _, h := range dt.ColNames() {
 			if h == xCol {
 				continue
 			}

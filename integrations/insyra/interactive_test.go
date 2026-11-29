@@ -133,7 +133,7 @@ func TestEditableDataTableRoundTrip(t *testing.T) {
 	if out == nil {
 		t.Fatal("nil result")
 	}
-	if got := out.Headers(); len(got) != 3 || got[0] != "region" {
+	if got := out.ColNames(); len(got) != 3 || got[0] != "region" {
 		t.Fatalf("headers = %v", got)
 	}
 	if rows := out.To2DSlice(); len(rows) != 5 {

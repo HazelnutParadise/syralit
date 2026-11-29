@@ -66,7 +66,7 @@ func TestEvalCCL(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := out.Headers(); len(got) != 3 || got[2] != "double" {
+	if got := out.ColNames(); len(got) != 3 || got[2] != "double" {
 		t.Fatalf("headers = %v", got)
 	}
 	rows := out.To2DSlice()
@@ -74,7 +74,7 @@ func TestEvalCCL(t *testing.T) {
 		t.Fatalf("computed value = %v (%T)", v, v)
 	}
 	// Source untouched.
-	if len(tsData().Headers()) != 2 {
+	if len(tsData().ColNames()) != 2 {
 		t.Fatal("source mutated")
 	}
 }

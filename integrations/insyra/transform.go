@@ -26,7 +26,7 @@ func FilterBuilder(dt *insyra.DataTable, opts ...sy.Option) *insyra.DataTable {
 		sy.Warning("nil DataTable")
 		return nil
 	}
-	headers := dt.Headers()
+	headers := dt.ColNames()
 	if len(headers) == 0 {
 		Table(dt, opts...)
 		return dt

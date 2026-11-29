@@ -446,7 +446,7 @@ import (
 
 type dtSource struct{ dt *insyra.DataTable }
 
-func (s dtSource) Columns() []string { return s.dt.Headers() }
+func (s dtSource) Columns() []string { return s.dt.ColNames() }
 func (s dtSource) NumRows() int      { return s.dt.NumRows() }
 func (s dtSource) Rows(off, lim int) [][]any {
 	all := s.dt.To2DSlice() // MVP：先全取再裁切；見下方備註
@@ -485,7 +485,7 @@ syi.Preview(dt, 20)
 
 ```go
 col := syi.ColumnSelect("Choose column", dt)
-// 內部：sy.SelectBox(label, dt.Headers())
+// 內部：sy.SelectBox(label, dt.ColNames())
 ```
 
 ### 9.5 圖表整合

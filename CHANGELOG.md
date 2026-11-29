@@ -6,6 +6,15 @@ All notable changes to Syralit are documented here. The format is based on
 
 ## [Unreleased]
 
+### Changed
+- Insyra bumped to v0.3.6 (core module and `uitest`; the other sub-modules
+  re-tidied). `integrations/insyra` now calls `DataTable.ColNames` in place of
+  `Headers`, which Insyra deprecates and removes in 0.4.
+- `UploadTableWith`/`ParseTableWith`: an `Encoding` name Insyra cannot decode
+  (a typo such as `"big6"`) is now an error listing the supported names, where
+  it used to read the bytes undecoded and show garbled text. `"cp950"` and
+  `"cp936"` are accepted as Big5 and GBK. This comes from Insyra v0.3.6.
+
 ## [0.12.1] - 2026-11-08
 
 ### Fixed
